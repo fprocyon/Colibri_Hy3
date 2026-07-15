@@ -1,4 +1,6 @@
 # Colibrì-style Hy3 — local inference engine (tokenizer bypassed)
+<img width="650" height="93" alt="2026-07-15 09_25_57-1 211 120 072" src="https://github.com/user-attachments/assets/0a0dc641-af81-42cf-be0a-d538cb7496c6" />
+
 
 A from-scratch C inference engine for **tencent/Hy3** (295B MoE, 21B active,
 3.8B MTP) in the spirit of [Colibrì](https://github.com/JustVugg/colibri):
