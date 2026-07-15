@@ -2,16 +2,15 @@
 <img width="650" height="93" alt="2026-07-15 09_25_57-1 211 120 072" src="https://github.com/user-attachments/assets/0a0dc641-af81-42cf-be0a-d538cb7496c6" />
 
 
-A from-scratch C inference engine for **tencent/Hy3** (295B MoE, 21B active,
-3.8B MTP) in the spirit of [Colibrì](https://github.com/JustVugg/colibri):
-the engine **streams routed experts from disk** and keeps only the dense part
-resident, so RAM stays small while the checkpoint lives on disk.
+A from-scratch C inference engine for Tencent/Hy3 — a 295B MoE model with 21B active parameters and 3.8B MTP — built in the spirit of Colibrì.
 
-The engine itself speaks **token IDs only** — no BPE, no chat template. Token
-encoding/decoding is done in Python (`hy3_tok.py`, a dependency-free byte-level
-BPE loader) or by the official Hunyuan tokenizer if `transformers`/`tokenizers`
-are installed. This bypasses Colibrì's hardcoded cl100k tokenizer, which cannot
-represent Hy3's custom Hunyuan pre-tokenizer and 818 special tokens.
+Why not run your favourite frontier MoE on a machine from 2010, with an old Xeon and a SATA disk? You only need 64 GB64 GB of RAM — and in some cases even less — plus about 1TB1TB of disk space. Yes, SATA. It will spend what feels like forever thinking, so forget tokens per second and do not expect it to be fast. An SSD should improve things a lot, and I’ll be testing that soon.
+
+The engine streams routed experts directly from disk and keeps only the dense part in RAM, so memory use stays low while the full checkpoint lives on disk. It works... a bit like an Portuguese local on a hot summer day: slow and relaxed, but it gets there.
+
+It is a complete, ready-to-run package: set it up, run the model, and forget about the complicated parts. A connection to Hermes is also available, making it easier to use the model in a practical workflow.
+
+The C engine only deals with token IDs — no BPE or chat template included. Token encoding and decoding happen in Python through hy3_tok.py, a dependency-free byte-level BPE loader, or through the official Hunyuan tokenizer when transformers and tokenizers are available. This avoids Colibrì’s hardcoded cl100k tokenizer, which cannot handle Hy3’s custom Hunyuan pre-tokenizer or its 818818 special tokens.
 
 ## Layout
 
