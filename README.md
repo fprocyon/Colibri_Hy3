@@ -4,7 +4,7 @@
 
 A from-scratch C inference engine for Tencent/Hy3 — a 295B MoE model with 21B active parameters and 3.8B MTP — built in the spirit of Colibrì.
 
-Why not run your favourite frontier MoE on a machine from 2010, with an old Xeon and a SATA disk? You only need 64 GB64 GB of RAM — and in some cases even less — plus about 1TB1TB of disk space. Yes, SATA. It will spend what feels like forever thinking, so forget tokens per second and do not expect it to be fast. An SSD should improve things a lot, and I’ll be testing that soon.
+Why not run your favourite frontier MoE on a machine from 2010, with an old Xeon and a SATA disk? You only need 64 GB of RAM — and in some cases even less — plus about 1TB of disk space. Yes, SATA. It will spend what feels like forever thinking, so forget tokens per second and do not expect it to be fast. An SSD should improve things a lot, and I’ll be testing that soon.
 
 The engine streams routed experts directly from disk and keeps only the dense part in RAM, so memory use stays low while the full checkpoint lives on disk. It works... a bit like an Portuguese local on a hot summer day: slow and relaxed, but it gets there.
 
