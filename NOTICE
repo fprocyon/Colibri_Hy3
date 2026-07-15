@@ -1,0 +1,29 @@
+# NOTICE
+
+Colibrì-Hy3
+Copyright (c) 2025 the Colibrì-Hy3 contributors.
+
+This product includes software developed as a fork of **Colibrì**
+(https://github.com/JustVugg/colibri), Copyright (c) JustVugg and the Colibrì
+contributors, licensed under the Apache License, Version 2.0 (the "License").
+
+The following files under `c/` are copied from the upstream Colibrì project and
+retain their original Apache-2.0 license terms:
+
+- `c/st.h`      — safetensors streaming reader
+- `c/json.h`    — minimal JSON parser
+- `c/compat.h`  — platform compatibility shims
+
+The modified engine (`c/hy3.c`), `hy3_run.py`, `hy3_server.py`, `hy3_tok.py`,
+`download_hy3.py`, `make_tiny_hy3.py`, `make_tiny_wide.py` and the surrounding
+Python tooling are additions/modifications made for running tencent/Hy3 and are
+distributed under the same Apache License, Version 2.0.
+
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
